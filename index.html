@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PESTLE Analysis Activity — Business Administrator Level 3</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f4;
+    --bg3: #efefed;
+    --text: #1a1a18;
+    --text2: #555550;
+    --text3: #888780;
+    --border: rgba(28,28,26,0.15);
+    --border2: rgba(28,28,26,0.3);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #5DCAA5;
+    --teal-dark: #085041;
+    --teal-border: #0F6E56;
+    --navy: #1C3557;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg2: #262624;
+      --bg3: #2e2e2c;
+      --text: #f0ede8;
+      --text2: #aaa89f;
+      --text3: #6e6c65;
+      --border: rgba(240,237,232,0.15);
+      --border2: rgba(240,237,232,0.3);
+      --teal-light: #083d2c;
+      --teal-border: #5DCAA5;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg3);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-header .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .page-header p {
+    font-size: 14px;
+    color: var(--text2);
+  }
+
+  .card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    border-left: 3px solid var(--teal);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .intro-card strong {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .intro-card p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .step-indicator {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    border: 0.5px solid var(--border2);
+    color: var(--text2);
+    background: var(--bg);
+    flex-shrink: 0;
+    transition: all .2s;
+  }
+
+  .step-dot.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .step-dot.done { background: var(--teal-light); border-color: var(--teal-mid); color: var(--teal-dark); }
+
+  .step-label { font-size: 12px; color: var(--text2); }
+  .step-connector { flex: 1; height: 0.5px; background: var(--border); min-width: 16px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .step-intro {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .pestle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .pestle-btn {
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .pestle-btn:hover { background: var(--bg2); border-color: var(--border2); }
+  .pestle-btn.selected { border-color: var(--teal); background: var(--teal-light); }
+
+  .pill {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: inline-block;
+  }
+
+  .pill.P  { background: #B5D4F4; color: #0C447C; }
+  .pill.E  { background: #C0DD97; color: #27500A; }
+  .pill.S  { background: #FAC775; color: #633806; }
+  .pill.T  { background: #CECBF6; color: #3C3489; }
+  .pill.L  { background: #F5C4B3; color: #712B13; }
+  .pill.En { background: #9FE1CB; color: #085041; }
+
+  .factor-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .factor-hint {
+    font-size: 11px;
+    color: var(--text3);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .selected-display {
+    background: var(--bg2);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    min-height: 48px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    border-radius: 20px;
+    padding: 3px 8px;
+    margin: 3px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .role-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  .role-card:hover { background: var(--bg2); }
+  .role-card.selected { border-color: var(--teal); background: var(--teal-light); }
+  .role-card .role-title { font-size: 13px; font-weight: 500; color: var(--text); }
+  .role-card .role-ex { font-size: 12px; color: var(--text2); margin-top: 3px; line-height: 1.4; }
+
+  .analysis-area {
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+
+  .analysis-header {
+    background: var(--bg2);
+    padding: 0.6rem 0;
+    border-bottom: 0.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 170px 1fr 1fr 110px;
+  }
+
+  .analysis-header span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    padding: 0 0.75rem;
+  }
+
+  .analysis-row {
+    display: grid;
+    grid-template-columns: 170px 1fr 1fr 110px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .analysis-row:last-child { border-bottom: none; }
+
+  .factor-label {
+    padding: 0.75rem;
+    background: var(--bg2);
+    border-right: 0.5px solid var(--border);
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .factor-label .fn { margin-top: 5px; font-size: 12px; line-height: 1.4; }
+
+  .analysis-row textarea {
+    border: none;
+    background: transparent;
+    padding: 0.75rem;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    resize: none;
+    min-height: 90px;
+    outline: none;
+    border-right: 0.5px solid var(--border);
+    width: 100%;
+  }
+
+  .analysis-row textarea:focus { background: rgba(29,158,117,0.05); }
+  .analysis-row textarea::placeholder { color: var(--text3); }
+
+  .impact-col {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+
+  .impact-col label { font-size: 11px; color: var(--text3); }
+
+  .impact-col select {
+    border: 0.5px solid var(--border2);
+    background: var(--bg);
+    padding: 5px 8px;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--text);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+  }
+
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+  }
+
+  .btn {
+    background: transparent;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-md);
+    padding: 8px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text);
+    font-family: inherit;
+    transition: background .15s;
+  }
+
+  .btn:hover { background: var(--bg2); }
+
+  .btn.primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .btn.primary:hover { background: var(--teal-border); }
+
+  .reflection-block { margin-bottom: 1.25rem; }
+  .reflection-block label { font-size: 14px; font-weight: 500; color: var(--text); display: block; margin-bottom: 4px; }
+  .reflection-block small { font-size: 12px; color: var(--text2); display: block; margin-bottom: 8px; line-height: 1.5; }
+
+  .reflection-block textarea {
+    width: 100%;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg);
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    line-height: 1.6;
+  }
+
+  .reflection-block textarea:focus { border-color: var(--teal); }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+
+  .summary-card {
+    background: var(--bg2);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .summary-card .s-num { font-size: 26px; font-weight: 500; color: var(--teal); }
+  .summary-card .s-lbl { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  .summary-table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 600px;
+  }
+
+  .summary-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--bg2);
+    color: var(--text2);
+    font-weight: 500;
+    border-bottom: 0.5px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .summary-table td {
+    padding: 8px 10px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .summary-table tr:last-child td { border-bottom: none; }
+
+  .impact-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .impact-badge.high   { background: #FCEBEB; color: #A32D2D; }
+  .impact-badge.medium { background: #FAEEDA; color: #633806; }
+  .impact-badge.low    { background: #E1F5EE; color: #085041; }
+
+  .reflection-summary {
+    margin-top: 1.25rem;
+  }
+
+  .reflection-summary h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .reflection-item {
+    margin-bottom: 0.75rem;
+  }
+
+  .reflection-item .q-label {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 4px;
+  }
+
+  .reflection-item .q-answer {
+    font-size: 13px;
+    background: var(--bg2);
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .copy-box {
+    margin-top: 1rem;
+    background: var(--bg2);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    padding: 1rem 1.25rem;
+  }
+
+  .copy-box p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 0.75rem;
+  }
+
+  .copy-box textarea {
+    width: 100%;
+    font-size: 12px;
+    font-family: monospace;
+    color: var(--text);
+    background: var(--bg);
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    min-height: 140px;
+    resize: vertical;
+    outline: none;
+    line-height: 1.5;
+  }
+
+  .copy-btn {
+    margin-top: 0.5rem;
+    background: var(--teal);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 7px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #fff;
+    font-family: inherit;
+  }
+
+  .copy-btn:hover { background: var(--teal-border); }
+  .copy-btn.copied { background: #27500A; }
+
+  .footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .pestle-grid { grid-template-columns: 1fr; }
+    .role-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .step-label { display: none; }
+    .analysis-header,
+    .analysis-row {
+      grid-template-columns: 1fr;
+    }
+    .analysis-header { display: none; }
+    .factor-label { border-right: none; border-bottom: 0.5px solid var(--border); }
+    .analysis-row textarea { border-right: none; border-bottom: 0.5px solid var(--border); min-height: 70px; }
+    .impact-col { border-top: 0.5px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="page-header">
+    <div class="eyebrow">Business Administrator — Level 3 — ST0070</div>
+    <h1>Analysing external factors and your role</h1>
+    <p>A structured PESTLE analysis activity to develop and evidence your understanding of how the external environment affects your organisation and your day-to-day responsibilities.</p>
+  </div>
+
+  <div class="intro-card">
+    <strong>Learning outcome</strong>
+    <p>Be able to analyse how the external factors affecting their organisation relate to their role. Complete all five steps to build your analysis and generate a summary you can add to your portfolio.</p>
+  </div>
+
+  <div class="step-indicator">
+    <div class="step-dot active" id="dot1">1</div>
+    <div class="step-label">Select factors</div>
+    <div class="step-connector"></div>
+    <div class="step-dot" id="dot2">2</div>
+    <div class="step-label">Your role</div>
+    <div class="step-connector"></div>
+    <div class="step-dot" id="dot3">3</div>
+    <div class="step-label">Analyse impact</div>
+    <div class="step-connector"></div>
+    <div class="step-dot" id="dot4">4</div>
+    <div class="step-label">Reflect</div>
+    <div class="step-connector"></div>
+    <div class="step-dot" id="dot5">5</div>
+    <div class="step-label">Summary</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="section active card" id="s1">
+    <p class="step-intro"><strong>Step 1 of 5 — Select external factors.</strong> Choose 3–5 PESTLE factors that are currently relevant to your organisation. Think about what you have seen or heard affecting the business around you.</p>
+    <div class="pestle-grid" id="factorGrid"></div>
+    <div id="selDisplay" class="selected-display">
+      <span style="color:var(--text3)">Your selected factors will appear here...</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn primary" onclick="goTo(2)">Next &nbsp;<i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="section card" id="s2">
+    <p class="step-intro"><strong>Step 2 of 5 — Your role area.</strong> Select the option that best describes your main area of responsibility as a business administrator. This will personalise the analysis prompts in the next step.</p>
+    <div class="role-grid">
+      <div class="role-card" onclick="selectRole(this,'Administration &amp; Office Management')">
+        <div class="role-title"><i class="ti ti-building" aria-hidden="true"></i>&nbsp; Administration &amp; office management</div>
+        <div class="role-ex">Scheduling, correspondence, records, facilities</div>
+      </div>
+      <div class="role-card" onclick="selectRole(this,'Finance &amp; Procurement')">
+        <div class="role-title"><i class="ti ti-currency-pound" aria-hidden="true"></i>&nbsp; Finance &amp; procurement</div>
+        <div class="role-ex">Invoicing, purchasing, budget tracking, suppliers</div>
+      </div>
+      <div class="role-card" onclick="selectRole(this,'HR &amp; People Support')">
+        <div class="role-title"><i class="ti ti-users" aria-hidden="true"></i>&nbsp; HR &amp; people support</div>
+        <div class="role-ex">Recruitment admin, onboarding, training records</div>
+      </div>
+      <div class="role-card" onclick="selectRole(this,'Customer &amp; Stakeholder Relations')">
+        <div class="role-title"><i class="ti ti-headset" aria-hidden="true"></i>&nbsp; Customer &amp; stakeholder relations</div>
+        <div class="role-ex">Communications, complaints, partner liaison</div>
+      </div>
+      <div class="role-card" onclick="selectRole(this,'Project &amp; Operations Support')">
+        <div class="role-title"><i class="ti ti-clipboard-list" aria-hidden="true"></i>&nbsp; Project &amp; operations support</div>
+        <div class="role-ex">Planning, reporting, coordinating teams and tasks</div>
+      </div>
+      <div class="role-card" onclick="selectRole(this,'Data, Systems &amp; Digital')">
+        <div class="role-title"><i class="ti ti-database" aria-hidden="true"></i>&nbsp; Data, systems &amp; digital</div>
+        <div class="role-ex">Reporting, databases, software, process improvement</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn" onclick="goTo(1)"><i class="ti ti-arrow-left" aria-hidden="true"></i>&nbsp; Back</button>
+      <button class="btn primary" onclick="goTo(3)">Next &nbsp;<i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="section card" id="s3">
+    <p class="step-intro"><strong>Step 3 of 5 — Analyse the impact.</strong> For each factor, describe how it affects your organisation and then how it directly impacts your role. Use the impact level to rate its significance.</p>
+    <div class="analysis-area">
+      <div class="analysis-header">
+        <span>Factor</span>
+        <span>How does this affect your organisation?</span>
+        <span>How does this affect your role?</span>
+        <span>Impact level</span>
+      </div>
+      <div id="analysisRows"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn" onclick="goTo(2)"><i class="ti ti-arrow-left" aria-hidden="true"></i>&nbsp; Back</button>
+      <button class="btn primary" onclick="goTo(4)">Next &nbsp;<i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="section card" id="s4">
+    <p class="step-intro"><strong>Step 4 of 5 — Reflect on your analysis.</strong> Use these prompts to go beyond description and demonstrate critical thinking. These reflections form strong portfolio evidence.</p>
+
+    <div class="reflection-block">
+      <label>What has surprised you most about how external factors affect your role?</label>
+      <small>Think about a factor you might not have noticed before, or one that has more impact than you expected.</small>
+      <textarea id="r1" placeholder="Write your reflection here..."></textarea>
+    </div>
+
+    <div class="reflection-block">
+      <label>Describe a specific recent example from your workplace where an external factor changed the way you worked.</label>
+      <small>For example: a new regulation changed a process, rising costs affected your purchasing decisions, or a change in customer expectations altered how you communicated.</small>
+      <textarea id="r2" placeholder="Describe the situation, what changed, and what you did differently..."></textarea>
+    </div>
+
+    <div class="reflection-block">
+      <label>How could you use awareness of external factors to add more value in your role going forward?</label>
+      <small>Think about how monitoring external changes could help you be more proactive, raise issues earlier or contribute to organisational planning.</small>
+      <textarea id="r3" placeholder="What would you do differently? What could you monitor or report on?"></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="goTo(3)"><i class="ti ti-arrow-left" aria-hidden="true"></i>&nbsp; Back</button>
+      <button class="btn primary" onclick="buildSummary();goTo(5)">View my summary &nbsp;<i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="section card" id="s5">
+    <p class="step-intro"><strong>Step 5 of 5 — Your analysis summary.</strong> Review your completed analysis below. Copy the text from the box at the bottom to paste into your e-portfolio or share with your coach.</p>
+
+    <div class="summary-grid" id="summaryCards"></div>
+    <div class="summary-table-wrap" id="summaryTable"></div>
+    <div id="summaryReflections"></div>
+
+    <div class="copy-box">
+      <p><i class="ti ti-clipboard" aria-hidden="true"></i>&nbsp; Copy the text below and paste it into your e-portfolio, OneFile, or share it with your coach.</p>
+      <textarea id="copyText" readonly></textarea>
+      <button class="copy-btn" onclick="copyText(this)" id="copyBtn"><i class="ti ti-copy" aria-hidden="true"></i>&nbsp; Copy to clipboard</button>
+    </div>
+
+    <div class="nav-row" style="margin-top:1rem">
+      <button class="btn" onclick="goTo(4)"><i class="ti ti-arrow-left" aria-hidden="true"></i>&nbsp; Back</button>
+      <button class="btn" onclick="reset()"><i class="ti ti-refresh" aria-hidden="true"></i>&nbsp; Start again</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    Business Administrator Level 3 — ST0070 &nbsp;|&nbsp; External factors learning outcome &nbsp;|&nbsp; Skills England
+  </div>
+
+</div>
+
+<script>
+const FACTORS = [
+  {id:"P1",cat:"P",label:"Government policy on public spending",hint:"Affects funding, contracts or procurement rules"},
+  {id:"P2",cat:"P",label:"National minimum wage increases",hint:"Affects HR admin, payroll processes and recruitment"},
+  {id:"P3",cat:"P",label:"Trade policy or Brexit-related changes",hint:"Affects supplier relationships and imports"},
+  {id:"E1",cat:"E",label:"Inflation and rising operating costs",hint:"Affects budgets, purchasing and supplier costs"},
+  {id:"E2",cat:"E",label:"Economic downturn or recession",hint:"Affects demand, headcount and resource allocation"},
+  {id:"E3",cat:"E",label:"Interest rate changes",hint:"Affects borrowing, investment and cash flow planning"},
+  {id:"S1",cat:"S",label:"Changing workforce demographics",hint:"Affects recruitment, training and communication styles"},
+  {id:"S2",cat:"S",label:"Increased customer service expectations",hint:"Affects how you communicate and manage complaints"},
+  {id:"S3",cat:"S",label:"Flexible and hybrid working norms",hint:"Affects scheduling, meetings and admin processes"},
+  {id:"T1",cat:"T",label:"Growth of AI and automation tools",hint:"Affects administrative tasks, software and workflows"},
+  {id:"T2",cat:"T",label:"Cyber security threats",hint:"Affects data handling, systems access and compliance"},
+  {id:"T3",cat:"T",label:"Digital transformation projects",hint:"Affects processes, systems and how you work day to day"},
+  {id:"L1",cat:"L",label:"Data protection legislation (UK GDPR)",hint:"Affects how you handle, store and share information"},
+  {id:"L2",cat:"L",label:"Employment law changes",hint:"Affects HR admin, contracts and people processes"},
+  {id:"L3",cat:"L",label:"Health and safety regulations",hint:"Affects workplace procedures and documentation"},
+  {id:"En1",cat:"En",label:"Net zero and sustainability targets",hint:"Affects procurement, travel and reporting requirements"},
+  {id:"En2",cat:"En",label:"Environmental reporting requirements",hint:"Affects data collection, documentation and compliance"},
+  {id:"En3",cat:"En",label:"Energy price volatility",hint:"Affects facilities costs and procurement decisions"}
+];
+
+const PILL_LABELS = {P:"Political",E:"Economic",S:"Social",T:"Technological",L:"Legal",En:"Environmental"};
+let selected = [], chosenRole = "";
+
+function renderFactors() {
+  const g = document.getElementById('factorGrid');
+  g.innerHTML = '';
+  FACTORS.forEach(f => {
+    const b = document.createElement('button');
+    b.className = 'pestle-btn';
+    b.dataset.id = f.id;
+    b.type = 'button';
+    b.innerHTML = '<span class="pill ' + f.cat + '">' + PILL_LABELS[f.cat] + '</span>' +
+      '<span class="factor-text">' + f.label + '<span class="factor-hint">' + f.hint + '</span></span>';
+    b.addEventListener('click', () => toggleFactor(f.id, b));
+    g.appendChild(b);
+  });
+}
+
+function toggleFactor(id, btn) {
+  const idx = selected.indexOf(id);
+  if (idx > -1) {
+    selected.splice(idx, 1);
+    btn.classList.remove('selected');
+  } else if (selected.length < 5) {
+    selected.push(id);
+    btn.classList.add('selected');
+  } else {
+    alert('You can select a maximum of 5 factors. Deselect one first.');
+  }
+  updateSelDisplay();
+}
+
+function updateSelDisplay() {
+  const d = document.getElementById('selDisplay');
+  if (!selected.length) {
+    d.innerHTML = '<span style="color:var(--text3)">Your selected factors will appear here...</span>';
+    return;
+  }
+  d.innerHTML = selected.map(id => {
+    const f = FACTORS.find(x => x.id === id);
+    return '<span class="tag"><span class="pill ' + f.cat + '">' + PILL_LABELS[f.cat] + '</span>' + f.label + '</span>';
+  }).join('');
+}
+
+function selectRole(el, role) {
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  chosenRole = role;
+}
+
+function buildAnalysisRows() {
+  const c = document.getElementById('analysisRows');
+  c.innerHTML = '';
+  selected.forEach(id => {
+    const f = FACTORS.find(x => x.id === id);
+    const row = document.createElement('div');
+    row.className = 'analysis-row';
+    row.innerHTML =
+      '<div class="factor-label">' +
+        '<span class="pill ' + f.cat + '">' + PILL_LABELS[f.cat] + '</span>' +
+        '<div class="fn">' + f.label + '</div>' +
+      '</div>' +
+      '<textarea id="org_' + id + '" placeholder="How does this affect the organisation as a whole? Think about strategy, operations, costs or opportunities..."></textarea>' +
+      '<textarea id="role_' + id + '" placeholder="How does this affect your ' + (chosenRole || 'role') + ' specifically? Think about tasks, processes, decisions or communications you handle..."></textarea>' +
+      '<div class="impact-col">' +
+        '<label>Impact level</label>' +
+        '<select id="imp_' + id + '">' +
+          '<option value="">Select</option>' +
+          '<option value="high">High</option>' +
+          '<option value="medium">Medium</option>' +
+          '<option value="low">Low</option>' +
+        '</select>' +
+      '</div>';
+    c.appendChild(row);
+  });
+}
+
+function buildSummary() {
+  const filled = selected.filter(id => document.getElementById('role_' + id) && document.getElementById('role_' + id).value.trim()).length;
+  const highCount = selected.filter(id => document.getElementById('imp_' + id) && document.getElementById('imp_' + id).value === 'high').length;
+
+  document.getElementById('summaryCards').innerHTML =
+    '<div class="summary-card"><div class="s-num">' + selected.length + '</div><div class="s-lbl">Factors analysed</div></div>' +
+    '<div class="summary-card"><div class="s-num">' + highCount + '</div><div class="s-lbl">High impact factors</div></div>' +
+    '<div class="summary-card"><div class="s-num">' + filled + '</div><div class="s-lbl">Role impacts identified</div></div>';
+
+  let tableHtml = '<table class="summary-table"><thead><tr><th>Factor</th><th>Category</th><th>Organisational impact</th><th>Role impact (' + chosenRole + ')</th><th>Level</th></tr></thead><tbody>';
+  selected.forEach(id => {
+    const f = FACTORS.find(x => x.id === id);
+    const orgV = (document.getElementById('org_' + id) && document.getElementById('org_' + id).value.trim()) || '—';
+    const roleV = (document.getElementById('role_' + id) && document.getElementById('role_' + id).value.trim()) || '—';
+    const imp = (document.getElementById('imp_' + id) && document.getElementById('imp_' + id).value) || '';
+    const badge = imp ? '<span class="impact-badge ' + imp + '">' + imp + '</span>' : '—';
+    tableHtml += '<tr><td><strong>' + f.label + '</strong></td><td><span class="pill ' + f.cat + '">' + PILL_LABELS[f.cat] + '</span></td><td>' + orgV + '</td><td>' + roleV + '</td><td>' + badge + '</td></tr>';
+  });
+  tableHtml += '</tbody></table>';
+  document.getElementById('summaryTable').innerHTML = tableHtml;
+
+  const r1 = document.getElementById('r1').value.trim();
+  const r2 = document.getElementById('r2').value.trim();
+  const r3 = document.getElementById('r3').value.trim();
+
+  let refHtml = '';
+  if (r1 || r2 || r3) {
+    refHtml = '<div class="reflection-summary"><h3>Your reflections</h3>';
+    if (r1) refHtml += '<div class="reflection-item"><div class="q-label">What surprised you most</div><div class="q-answer">' + escHtml(r1) + '</div></div>';
+    if (r2) refHtml += '<div class="reflection-item"><div class="q-label">A specific workplace example</div><div class="q-answer">' + escHtml(r2) + '</div></div>';
+    if (r3) refHtml += '<div class="reflection-item"><div class="q-label">Adding value going forward</div><div class="q-answer">' + escHtml(r3) + '</div></div>';
+    refHtml += '</div>';
+  }
+  document.getElementById('summaryReflections').innerHTML = refHtml;
+
+  buildCopyText();
+}
+
+function buildCopyText() {
+  let txt = 'PESTLE ANALYSIS — BUSINESS ADMINISTRATOR LEVEL 3 (ST0070)\n';
+  txt += 'Learning outcome: Analyse how external factors affecting the organisation relate to own role\n';
+  txt += 'Role area: ' + chosenRole + '\n\n';
+  txt += '--- FACTOR ANALYSIS ---\n\n';
+
+  selected.forEach(id => {
+    const f = FACTORS.find(x => x.id === id);
+    const org = (document.getElementById('org_' + id) && document.getElementById('org_' + id).value.trim()) || 'Not completed';
+    const role = (document.getElementById('role_' + id) && document.getElementById('role_' + id).value.trim()) || 'Not completed';
+    const imp = (document.getElementById('imp_' + id) && document.getElementById('imp_' + id).value) || 'not set';
+    txt += PILL_LABELS[f.cat].toUpperCase() + ' — ' + f.label + ' (Impact: ' + imp + ')\n';
+    txt += 'Organisational impact: ' + org + '\n';
+    txt += 'Role impact (' + chosenRole + '): ' + role + '\n\n';
+  });
+
+  txt += '--- REFLECTIONS ---\n\n';
+  const r1 = document.getElementById('r1').value.trim();
+  const r2 = document.getElementById('r2').value.trim();
+  const r3 = document.getElementById('r3').value.trim();
+  if (r1) txt += 'What surprised me most:\n' + r1 + '\n\n';
+  if (r2) txt += 'Specific workplace example:\n' + r2 + '\n\n';
+  if (r3) txt += 'Adding value going forward:\n' + r3 + '\n';
+
+  document.getElementById('copyText').value = txt;
+}
+
+function copyText(btn) {
+  const ta = document.getElementById('copyText');
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  try {
+    document.execCommand('copy');
+    btn.textContent = ' Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = '<i class="ti ti-copy" aria-hidden="true"></i>&nbsp; Copy to clipboard';
+      btn.classList.remove('copied');
+    }, 2500);
+  } catch(e) {
+    navigator.clipboard.writeText(ta.value).catch(() => {});
+  }
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function goTo(n) {
+  if (n === 2 && !selected.length) { alert('Please select at least one factor first.'); return; }
+  if (n === 3 && !chosenRole) { alert('Please select your role area first.'); return; }
+  if (n === 3) buildAnalysisRows();
+
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById('s' + i).classList.toggle('active', i === n);
+    const dot = document.getElementById('dot' + i);
+    dot.classList.remove('active', 'done');
+    if (i === n) dot.classList.add('active');
+    else if (i < n) dot.classList.add('done');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function reset() {
+  selected = [];
+  chosenRole = '';
+  document.querySelectorAll('.pestle-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  ['r1','r2','r3'].forEach(id => { document.getElementById(id).value = ''; });
+  updateSelDisplay();
+  goTo(1);
+}
+
+renderFactors();
+</script>
+</body>
+</html>
